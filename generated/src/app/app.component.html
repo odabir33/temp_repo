@@ -1,0 +1,61 @@
+<div class="chat-container">
+
+  <!-- Join Screen -->
+  <div class="join-screen" *ngIf="!currentUser; else chatScreen">
+    <div class="join-box">
+      <i class="fa-solid fa-comments icon"></i>
+      <h2>Team Chat</h2>
+      <p>Enter a username to join the conversation.</p>
+      <form (ngSubmit)="joinChat()" class="join-form">
+        <input 
+          type="text" 
+          [(ngModel)]="usernameInput" 
+          name="username"
+          placeholder="Your username..."
+          required
+          autocomplete="off"
+        />
+        <button type="submit" [disabled]="!usernameInput.trim()">Join Chat</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Chat Screen -->
+  <ng-template #chatScreen>
+    <header class="chat-header">
+      <h3><i class="fa-solid fa-comment-dots"></i> Team Chat</h3>
+      <span class="user-info">Joined as: <strong>{{ currentUser }}</strong></span>
+    </header>
+
+    <div class="message-list" #messageContainer>
+      <div *ngFor="let msg of messages$ | async; trackBy: trackById" class="message-wrapper">
+        <div class="message" [ngClass]="{'is-me': msg.isMe, 'is-system': msg.username === 'System'}">
+          <div class="message-content">
+            <div class="message-header" *ngIf="msg.username !== 'System' && !msg.isMe">
+              <span class="username">{{ msg.username }}</span>
+            </div>
+            <p>{{ msg.content }}</p>
+            <div class="timestamp">{{ msg.timestamp | date:'shortTime' }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="chat-footer">
+      <form (ngSubmit)="sendMessage()" class="message-form">
+        <input 
+          type="text" 
+          [(ngModel)]="messageInput" 
+          name="message"
+          placeholder="Type a message..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" [disabled]="!messageInput.trim()">
+          <i class="fa-solid fa-paper-plane"></i> Send
+        </button>
+      </form>
+    </footer>
+  </ng-template>
+
+</div>
