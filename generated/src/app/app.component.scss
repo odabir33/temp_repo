@@ -1,0 +1,225 @@
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+}
+
+.chat-container {
+  width: 100%;
+  max-width: 800px;
+  height: 90vh;
+  max-height: 800px;
+  background-color: var(--container-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Join Screen */
+.join-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  padding: 40px;
+  text-align: center;
+
+  .join-box {
+    max-width: 350px;
+    .icon {
+      font-size: 48px;
+      color: var(--accent-color);
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    p {
+      color: var(--text-color-muted);
+      margin-bottom: 30px;
+    }
+  }
+
+  .join-form {
+    display: flex;
+    flex-direction: column;
+
+    input {
+      padding: 12px 15px;
+      border-radius: 8px;
+      border: 1px solid var(--header-bg);
+      background-color: var(--background-color);
+      color: var(--text-color);
+      font-size: 16px;
+      margin-bottom: 15px;
+      &:focus {
+        outline: none;
+        border-color: var(--accent-color);
+      }
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      background-color: var(--accent-color);
+      color: white;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      &:hover {
+        background-color: #4a91c3;
+      }
+      &:disabled {
+        background-color: #2f3556;
+        cursor: not-allowed;
+      }
+    }
+  }
+}
+
+/* Chat Screen */
+.chat-header {
+  padding: 15px 20px;
+  background-color: var(--header-bg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+
+  h3 {
+    margin: 0;
+    font-weight: 600;
+    i {
+      margin-right: 10px;
+      color: var(--accent-color);
+    }
+  }
+
+  .user-info {
+    font-size: 14px;
+    color: var(--text-color-muted);
+    strong {
+      color: var(--text-color);
+    }
+  }
+}
+
+.message-list {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.message-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.message {
+  max-width: 75%;
+  padding: 10px 15px;
+  border-radius: 18px;
+  background-color: var(--message-bg-other);
+  align-self: flex-start;
+  word-wrap: break-word;
+  animation: fadeIn 0.3s ease;
+
+  &.is-me {
+    background-color: var(--message-bg-me);
+    align-self: flex-end;
+    .timestamp { text-align: right; }
+  }
+
+  &.is-system {
+    align-self: center;
+    background: none;
+    font-style: italic;
+    color: var(--text-color-muted);
+    font-size: 13px;
+  }
+
+  .message-header {
+    margin-bottom: 5px;
+    .username {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--accent-color);
+    }
+  }
+
+  p {
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .timestamp {
+    font-size: 11px;
+    color: var(--text-color-muted);
+    margin-top: 5px;
+    text-align: left;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.chat-footer {
+  padding: 15px 20px;
+  background-color: var(--header-bg);
+  flex-shrink: 0;
+}
+
+.message-form {
+  display: flex;
+  gap: 10px;
+
+  input {
+    flex-grow: 1;
+    padding: 12px 15px;
+    border-radius: 25px;
+    border: 1px solid var(--container-bg);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-size: 16px;
+    &:focus {
+      outline: none;
+      border-color: var(--accent-color);
+    }
+  }
+
+  button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    background-color: var(--accent-color);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: #4a91c3;
+    }
+
+    &:disabled {
+      background-color: #2f3556;
+      cursor: not-allowed;
+    }
+  }
+}
