@@ -1,0 +1,30 @@
+<div class="quiz-container" *ngIf="quiz">
+  <h2>{{ quiz.title }}</h2>
+
+  <div *ngIf="currentQuestion" class="question-container">
+    <h3>Question {{ currentQuestionIndex + 1 }}/{{ quiz.questions.length }}</h3>
+    <p class="question-text">{{ currentQuestion.text }}</p>
+
+    <div class="options-container">
+      <div *ngFor="let option of currentQuestion.options; let i = index"
+           class="option"
+           [class.selected]="i === selectedAnswer"
+           [class.correct]="isAnswerSubmitted && i === currentQuestion.correctAnswer"
+           [class.incorrect]="isAnswerSubmitted && i !== currentQuestion.correctAnswer && i === selectedAnswer"
+           (click)="selectAnswer(i)">
+        {{ option }}
+      </div>
+    </div>
+
+    <div class="button-container">
+        <button *ngIf="!isAnswerSubmitted" (click)="submitAnswer()" [disabled]="selectedAnswer === null">Submit</button>
+        <button *ngIf="isAnswerSubmitted && !isQuizFinished()" (click)="nextQuestion()">Next Question</button>
+        <button *ngIf="isAnswerSubmitted && isQuizFinished()" (click)="finishQuiz()">Finish Quiz</button>
+    </div>
+  </div>
+
+  <div *ngIf="isQuizFinished() && isAnswerSubmitted" class="score-container">
+    <h3>Quiz Finished!</h3>
+    <p>Your score: {{ score }}/{{ quiz.questions.length }}</p>
+  </div>
+</div>
