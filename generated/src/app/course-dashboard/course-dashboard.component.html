@@ -1,0 +1,42 @@
+<div class="dashboard-container" *ngIf="course$ | async as course">
+  <a routerLink="/courses" class="back-link"><i class="fas fa-arrow-left"></i> Back to Courses</a>
+  <h2>{{ course.name }}</h2>
+  <p>{{ course.description }}</p>
+  <span class="instructor">Instructor: {{ course.instructor }}</span>
+
+  <div class="dashboard-columns">
+    <div class="assignments-column">
+      <h3>Assignments</h3>
+      <div class="task-list">
+        <div class="task-card" *ngFor="let assignment of assignments$ | async">
+          <h4>{{ assignment.title }}</h4>
+          <p>Due: {{ assignment.dueDate }}</p>
+          <div class="task-status">
+            <span class="chip" [ngClass]="{'completed': assignment.completed, 'pending': !assignment.completed}">{{ assignment.completed ? 'Completed' : 'Pending' }}</span>
+            <span class="chip" [ngClass]="{'submitted': assignment.submitted, 'notsubmitted': !assignment.submitted}">{{ assignment.submitted ? 'Submitted' : 'Not Submitted' }}</span>
+          </div>
+          <div class="task-actions">
+            <button (click)="markAssignmentComplete(assignment)" [disabled]="assignment.completed">Mark as Complete</button>
+            <button (click)="submitAssignment(assignment)" [disabled]="assignment.submitted">Submit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quizzes-column">
+      <h3>Quizzes</h3>
+      <div class="task-list">
+        <div class="task-card" *ngFor="let quiz of quizzes$ | async">
+          <h4>{{ quiz.title }}</h4>
+          <p>Due: {{ quiz.dueDate }}</p>
+          <div class="task-status">
+            <span class="chip" [ngClass]="{'completed': quiz.completed, 'pending': !quiz.completed}">{{ quiz.completed ? 'Completed' : 'Pending' }}</span>
+          </div>
+          <div class="task-actions">
+            <a [routerLink]="['/course', course.id, 'quiz', quiz.title]" class="btn-take-quiz">Take Quiz</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
