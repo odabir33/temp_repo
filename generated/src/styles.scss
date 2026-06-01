@@ -1,0 +1,61 @@
+/* You can add global styles to this file, and also import other style files */
+
+:root {
+  --primary-color: #FF4081;      /* Vibrant Pink */
+  --secondary-color: #7C4DFF;    /* Deep Purple */
+  --accent-color: #00E5FF;       /* Bright Cyan */
+  --background-color: #2C2F33;   /* Dark Gray */
+  --surface-color: #36393f;      /* Slightly Lighter Gray */
+  --text-color: #FFFFFF;         /* White */
+  --text-color-dark: #23272A;
+  --success-color: #4CAF50;
+  --warning-color: #FFC107;
+  --danger-color: #F44336;
+
+  --font-primary: 'Roboto', sans-serif;
+  --font-display: 'Roboto', sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-primary);
+  background-color: var(--background-color);
+  color: var(--text-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  text-align: center;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--accent-color);
+  letter-spacing: 2px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    margin: 10px;
+    border-radius: 50px;
+    font-family: var(--font-primary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: var(--text-color);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
