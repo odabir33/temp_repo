@@ -1,0 +1,40 @@
+<div class="container">
+
+  <header class="app-header">
+    <h1>myTicTac</h1>
+    <button *ngIf="gameState === 'game'" class="btn btn-secondary" (click)="changeDifficulty()">
+      <i class="fas fa-arrow-left"></i> Main Menu
+    </button>
+  </header>
+
+  <!-- Main Menu -->
+  <div *ngIf="gameState === 'menu'" class="menu-container">
+    <h2>Select Difficulty</h2>
+    <div class="difficulty-buttons">
+      <button class="btn" (click)="startGame('easy')">Easy</button>
+      <button class="btn" (click)="startGame('medium')">Medium</button>
+      <button class="btn" (click)="startGame('hard')">Hard</button>
+    </div>
+  </div>
+
+  <!-- Game Board -->
+  <div *ngIf="gameState === 'game'" class="game-container">
+    <app-game-board></app-game-board>
+  </div>
+
+  <!-- End Game Popup -->
+  <div *ngIf="(gameState === 'game') && (gameStatus === 'win' || gameStatus === 'draw')" class="popup-overlay">
+    <div class="popup-content animated fadeInUp">
+      <ng-container *ngIf="gameStatus === 'win'">
+        <div class="win-animation">🎉</div>
+        <h2>{{ winner === 'X' ? 'You Win!' : 'You Lose!' }}</h2>
+      </ng-container>
+      <ng-container *ngIf="gameStatus === 'draw'">
+        <div class="draw-animation">😐</div>
+        <h2>It's a Draw!</h2>
+      </ng-container>
+      <button class="btn" (click)="startNewGame()">Play Again</button>
+    </div>
+  </div>
+
+</div>

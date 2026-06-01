@@ -1,0 +1,80 @@
+.board-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.scoreboard {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.score-card {
+  padding: 10px 20px;
+  border-radius: 10px;
+  text-align: center;
+  width: 120px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.score-card.player-x {
+  background: linear-gradient(45deg, var(--primary-color), #ff7ab1);
+}
+
+.score-card.player-o {
+  background: linear-gradient(45deg, var(--secondary-color), #a188ff);
+}
+
+.score-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.score-value {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  grid-template-rows: repeat(3, 100px);
+  gap: 15px;
+  margin: 0 auto;
+}
+
+.cell {
+  background-color: var(--background-color);
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 50px;
+  font-family: var(--font-display);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+}
+
+.cell:hover {
+  background-color: #43474d;
+}
+
+.cell span {
+  animation: appear 0.3s ease-out;
+}
+
+.cell-x {
+  color: var(--primary-color);
+}
+
+.cell-o {
+  color: var(--accent-color);
+}
+
+@keyframes appear {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
