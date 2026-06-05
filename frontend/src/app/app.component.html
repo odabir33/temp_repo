@@ -1,0 +1,50 @@
+
+<header class="main-header">
+  <div class="container">
+    <div class="logo">
+      <i class="fas fa-seedling"></i>
+      <h1>{{ title }}</h1>
+    </div>
+    <nav class="main-nav" *ngIf="isLoggedIn$ | async">
+      <button class="btn" (click)="openDailyMealsModal()">
+        <i class="fas fa-list-alt"></i> View Today's Meals
+      </button>
+      <button class="btn btn-primary" (click)="openAddMealModal()">
+        <i class="fas fa-plus"></i> Add Meal
+      </button>
+      <button class="btn" (click)="openConfigModal()">
+        <i class="fas fa-cog"></i>
+      </button>
+      <button class="btn btn-accent" (click)="logout()">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <router-outlet></router-outlet>
+</main>
+
+<app-add-meal-modal 
+  [active]="isAddMealModalActive" 
+  (close)="closeAddMealModal()"
+  (mealLogged)="handleMealLogged()">
+</app-add-meal-modal>
+
+<app-daily-meals-modal
+  [active]="isDailyMealsModalActive"
+  [dailyMeals]="dailyMeals"
+  (close)="closeDailyMealsModal()">
+</app-daily-meals-modal>
+
+<app-config-modal
+  [active]="isConfigModalActive"
+  (close)="closeConfigModal()">
+</app-config-modal>
+
+<app-groq-chatbot *ngIf="isLoggedIn$ | async"></app-groq-chatbot>
+
+<footer class="main-footer">
+    <p>NutriTrack &copy; 2024. Your personal health companion.</p>
+</footer>

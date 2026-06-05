@@ -1,0 +1,35 @@
+
+<div class="modal-overlay" [class.active]="active" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <button class="close-button" (click)="closeModal()"><i class="fas fa-times"></i></button>
+    <h2>Today's Meals</h2>
+
+    <div *ngIf="dailyMeals.length === 0" class="empty-state">
+        <i class="fas fa-utensils"></i>
+        <p>No meals logged for today yet.</p>
+        <p>Click the "Add Meal" button to get started!</p>
+    </div>
+
+    <div *ngIf="dailyMeals.length > 0">
+        <ul class="meal-list">
+            <li *ngFor="let meal of dailyMeals" class="meal-item">
+                <div class="meal-details">
+                    <span class="meal-name">{{ meal.foodItem.name }} (x{{ meal.quantity }})</span>
+                    <span class="meal-time">{{ meal.dateLogged | date:'shortTime' }}</span>
+                </div>
+                <div class="meal-calories">
+                    {{ (meal.foodItem.calories || 0) * meal.quantity }} kcal
+                </div>
+            </li>
+        </ul>
+        <div class="total-calories">
+            <strong>Total:</strong>
+            <span>{{ getTotalCalories() }} kcal</span>
+        </div>
+    </div>
+
+     <div class="modal-actions">
+      <button class="btn" (click)="closeModal()">Close</button>
+    </div>
+  </div>
+</div>

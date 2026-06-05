@@ -1,0 +1,29 @@
+
+<div class="modal-overlay" [class.active]="active" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <button class="close-button" (click)="closeModal()"><i class="fas fa-times"></i></button>
+    <h2>API Key Configuration</h2>
+    
+    <div class="form-group">
+      <label for="spoonacularApiKeyName">Spoonacular API Key</label>
+      <input type="password" id="spoonacularApiKeyValue" class="form-control" [(ngModel)]="spoonacularApiKey" placeholder="Enter your Spoonacular API key">
+    </div>
+
+    <div class="form-group">
+      <label for="groqApiKeyName">Groq API Key</label>
+      <input type="password" id="groqApiKeyValue" class="form-control" [(ngModel)]="groqApiKey" placeholder="Enter your Groq API key">
+    </div>
+
+    <div class="form-group">
+      <label for="groqModelName">Groq Model Name</label>
+      <input type="text" id="groqModelName" class="form-control" [(ngModel)]="groqModel" placeholder="Enter the Groq model name">
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-primary" (click)="saveConfig()">
+        <i class="fas fa-save"></i> Save
+      </button>
+      <button class="btn" (click)="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
