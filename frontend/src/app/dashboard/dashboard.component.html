@@ -1,0 +1,54 @@
+<div class="dashboard-header">
+  <h1>Dashboard</h1>
+  <p>Welcome back! Here's a summary of your activity.</p>
+</div>
+
+<section class="summary-section">
+  <div class="summary-card card">
+    <h2>Today's Progress</h2>
+    <div class="progress-container">
+      <div class="progress-text">
+        <span>{{ consumedCalories | number:'1.0-0' }} / {{ dailyCalorieBudget | number:'1.0-0' }}</span>
+        <span class="unit">kcal</span>
+      </div>
+      <div class="progress-bar-wrapper">
+        <div class="progress-bar" [style.width.%]="calorieProgress" [ngClass]="getProgressBarClass()"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="dashboard-container">
+    <div class="chart-container card bar-chart-container">
+        <h3>Weekly Calorie Intake</h3>
+        <div class="chart-wrapper">
+            <canvas #caloriesChart></canvas>
+        </div>
+    </div>
+    <div class="charts-grid">
+        <div class="chart-container card">
+            <h3>Protein</h3>
+            <div class="chart-wrapper pie-chart">
+                <canvas #proteinChart></canvas>
+            </div>
+        </div>
+        <div class="chart-container card">
+            <h3>Fat</h3>
+            <div class="chart-wrapper pie-chart">
+                <canvas #fatChart></canvas>
+            </div>
+        </div>
+        <div class="chart-container card">
+            <h3>Carbs</h3>
+            <div class="chart-wrapper pie-chart">
+                <canvas #carbsChart></canvas>
+            </div>
+        </div>
+        <div class="chart-container card">
+            <h3>Fiber</h3>
+            <div class="chart-wrapper pie-chart">
+                <canvas #fibreChart></canvas>
+            </div>
+        </div>
+    </div>
+</div>

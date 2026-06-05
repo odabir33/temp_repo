@@ -1,0 +1,45 @@
+
+<div class="modal-overlay" [class.active]="active" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <button class="close-button" (click)="closeModal()"><i class="fas fa-times"></i></button>
+    <h2>Log a New Meal</h2>
+    
+    <div class="form-group">
+      <label for="search">Search Food</label>
+      <input type="text" id="search" class="form-control" placeholder="Search for a food item..." [(ngModel)]="searchTerm" (ngModelChange)="search($event)">
+    </div>
+
+    <div class="food-grid">
+        <div *ngFor="let item of foodItems" 
+             class="food-card card" 
+             [class.selected]="item.id === selectedFoodItem?.id" 
+             (click)="selectFood(item)">
+            <img [src]="item.image" (error)="handleImageError($event)" alt="{{ item.name }}">
+            <div class="food-card-title">{{ item.name }}</div>
+            <div *ngIf="item.detailsLoaded" class="food-card-info">
+                <div>Calories: {{ item.calories }}</div>
+                <div>Protein: {{ item.protein }}g</div>
+                <div>Fat: {{ item.fat }}g</div>
+                <div>Carbs: {{ item.carbs }}g</div>
+            </div>
+        </div>
+         <div *ngIf="foodItems.length === 0 && searchTerm" class="empty-list">
+            No food items found.
+        </div>
+    </div>
+
+    <div *ngIf="selectedFoodItem">
+        <div class="form-group">
+          <label for="quantity">Quantity</label>
+          <input type="number" id="quantity" class="form-control" [(ngModel)]="quantity" min="1">
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn btn-primary" (click)="logMeal()" [disabled]="!selectedFoodItem || quantity < 1">
+            <i class="fas fa-plus"></i> Log Meal
+          </button>
+          <button class="btn" (click)="closeModal()">Cancel</button>
+        </div>
+    </div>
+  </div>
+</div>
